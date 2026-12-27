@@ -1,0 +1,24 @@
+:root{--bg:#dfe8f2;--card:#fff;--ink:#1d2540;--accent:#4752c4;--gold:#f2b51d}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151a2e;--card:#222a47;--ink:#eef1fb;--accent:#7984f5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',sans-serif}
+h1,h2,h3,.logo,.wallet{font-family:'Pixelify Sans',monospace;line-height:1.15}
+h1{font-size:clamp(2rem,6vw,3.6rem);margin:0 0 16px}
+a{color:var(--accent)}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:14px 5vw;background:var(--card);border-bottom:4px solid var(--ink)}
+.logo{font-size:1.6rem;color:var(--ink);text-decoration:none}
+nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.wallet{display:flex;gap:8px;align-items:center;border:3px solid var(--ink);padding:4px 12px;font-size:1.15rem}
+.coin{width:14px;height:14px;background:var(--gold);box-shadow:inset -3px -3px #b98508}
+.btn{background:var(--accent);color:#fff;border:0;border-bottom:4px solid #0005;padding:10px 18px;font:700 1rem 'Nunito Sans',sans-serif;text-decoration:none;cursor:pointer}
+main{max-width:960px;margin:auto;padding:40px 5vw}
+.hero{display:flex;gap:40px;align-items:center;justify-content:space-between;margin-bottom:40px}
+.head{flex:none;width:160px;height:160px;box-shadow:14px 14px 0 #0003;
+background:linear-gradient(#222 0 0) 40px 80px/20px 20px,linear-gradient(#222 0 0) 100px 80px/20px 20px,linear-gradient(#7a3f2a 0 0) 60px 120px/40px 20px,linear-gradient(#4a2c17 0 0) 0 0/160px 50px,#c98d62;background-repeat:no-repeat}
+.shops{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.shops li{background:var(--card);border:3px solid var(--ink);padding:16px}
+.shops h3{margin:0 0 6px}.shops code{display:block;margin-top:8px}
+form{display:grid;gap:14px;max-width:420px}
+label{display:grid;gap:4px;font-weight:700}
+input,select{font:inherit;padding:8px;width:100%}
+@media(max-width:600px){.head{display:none}}
