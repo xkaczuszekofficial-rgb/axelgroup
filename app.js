@@ -1,3 +1,4 @@
+
 const $ = id => document.getElementById(id);
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 const say = t => $('msg').textContent = t;
@@ -5,6 +6,7 @@ const say = t => $('msg').textContent = t;
 for (const s of SKLEPY) {
   const li = el('li', '');
   li.append(el('h3', s.name), el('span', 'Właściciel: ' + s.owner), el('code', s.warp));
+  if (s.url) li.append(Object.assign(el('a', 'Odwiedź sklep'), { className: 'btn', href: s.url }));
   $('shops').append(li);
 }
 
