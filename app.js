@@ -1,9 +1,8 @@
-
 const $ = id => document.getElementById(id);
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 const say = t => $('msg').textContent = t;
 
-for (const s of SKLEPY) {
+for (const s of $('shops') ? SKLEPY : []) {
   const li = el('li', '');
   li.append(el('h3', s.name), el('span', 'Właściciel: ' + s.owner), el('code', s.warp));
   if (s.url) li.append(Object.assign(el('a', 'Odwiedź sklep'), { className: 'btn', href: s.url }));
@@ -18,7 +17,8 @@ async function refresh() {
   session = data.session;
   $('auth').textContent = session ? 'Wyloguj' : 'Zaloguj przez Discord';
   $('wallet').hidden = !session;
-  $('dashboard').hidden = true;
+  if ($('dashboard')) $('dashboard').hidden = true;
+  if ($('dashLink')) $('dashLink').hidden = true;
   $('name').textContent = '';
   if (!session) return;
 
@@ -28,7 +28,8 @@ async function refresh() {
   $('points').textContent = me.data.points.toLocaleString('pl-PL');
 
   const admin = await db.rpc('is_admin');
-  if (!admin.data) return;
+  if ($('dashLink')) $('dashLink').hidden = !admin.data;
+  if (!admin.data || !$('dashboard')) return;
   const list = await db.from('profiles').select('id, name, points').order('name');
   if (list.error) return say(list.error.message);
   $('user').replaceChildren(...list.data.map(u => new Option(`${u.name}, ${u.points} AP`, u.id)));
@@ -37,11 +38,11 @@ async function refresh() {
 
 $('auth').onclick = async () => {
   if (session) { await db.auth.signOut(); return refresh(); }
-  const { error } = await db.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: location.origin + location.pathname } });
+  const { error } = await db.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: new URL('./', location.href).href } });
   if (error) say('Logowanie nie wyszło: ' + error.message);
 };
 
-$('form').onsubmit = async e => {
+if ($('form')) $('form').onsubmit = async e => {
   e.preventDefault();
   const button = e.submitter; button.disabled = true;
   const { error } = await db.rpc('add_points', { target: $('user').value, amount: Number($('amount').value) });

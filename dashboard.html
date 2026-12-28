@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard | AxelGroup</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Manrope:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><style>[hidden]{display:none!important}</style></head><body>
+<header><a class="logo" href="./">AxelGroup</a>
+<nav><div class="wallet" id="wallet" hidden><i class="coin"></i><b id="points">0</b> AP</div>
+<span id="name"></span><button class="btn" id="auth">Zaloguj przez Discord</button></nav></header>
+<main><p id="msg" role="status"></p><p>Dashboard jest dostępny tylko dla adminów.</p>
+<section id="dashboard" hidden><h2>Dashboard: nadaj punkty</h2>
+<form id="form"><label>Gracz<select id="user" required></select></label>
+<label>Kwota w $ serwerowych<input id="amount" type="number" step="0.1" required></label>
+<p>1$ = 10 AP. Kwota ujemna cofa punkty.</p><button class="btn">Nadaj punkty</button></form><h2>Promocje</h2><form id="promoForm"><label>Tytuł<input id="ptitle" maxlength="80" required></label>
+<label>Treść<input id="pbody" maxlength="300" required></label><button class="btn">Dodaj promocję</button></form>
+<ul class="shops" id="promos"></ul></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="opinie.js"></script>
+</body></html>
