@@ -4,10 +4,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Manrope:wght@300;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><style>[hidden]{display:none!important}</style></head><body>
 <header><a class="logo" href="./">AxelGroup</a>
+<a href="#">Start</a><a href="#nagrody">Nagrody</a>
 <nav><div class="wallet" id="wallet" hidden><i class="coin"></i><b id="points">0</b> AP</div>
 <span id="name"></span><button class="btn" id="auth">Zaloguj przez Discord</button></nav></header>
 <main>
 <p id="msg" role="status"></p>
+<div id="home">
 <section class="hero"><div><h1>Związek sklepów z główkami</h1>
 <p>AxelGroup łączy sklepy z główkami na serwerze Creative <strong>axelcraft.pl</strong>. Zbieraj AxelPointy: każdy 1$ serwerowy to 10 punktów.</p></div>
 <div class="head" aria-hidden="true"></div></section>
@@ -16,8 +18,17 @@
 <label>Kwota w $ serwerowych<input id="amount" type="number" step="0.1" required></label>
 <p>1$ = 10 AP. Kwota ujemna cofa punkty.</p><button class="btn">Nadaj punkty</button></form></section>
 <h2>Sklep</h2><ul class="shops" id="shops"></ul>
+</div>
+<div id="rewards" hidden><h2>Nagrody</h2><ul class="shops" id="prizes"></ul>
+<form id="add" hidden><h3>Dodaj nagrodę</h3>
+<label>Nazwa<input id="rname" required maxlength="80"></label>
+<label>Opis<input id="rinfo" maxlength="200"></label>
+<label>Cena w AP<input id="rcost" type="number" min="1" step="1" required></label>
+<button class="btn">Dodaj</button></form>
+<section id="history" hidden><h2>Zamówienia</h2><ul id="orders"></ul></section></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="nagrody.js"></script>
 </body></html>
