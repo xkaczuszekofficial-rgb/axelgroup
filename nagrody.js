@@ -32,7 +32,6 @@ async function loadRewards() {
     return li;
   }));
   if (!list.data.length) $('prizes').append(el('li', 'Nie ma jeszcze nagród.'));
-  $('add').hidden = !admin;
   $('history').hidden = !user;
   if (!user) return $('orders').replaceChildren();
 
@@ -48,14 +47,6 @@ async function loadRewards() {
     return li;
   }));
 }
-
-$('add').onsubmit = async e => {
-  e.preventDefault();
-  const { error } = await db.from('rewards').insert({
-    name: $('rname').value, info: $('rinfo').value, cost: Number($('rcost').value) });
-  if (error) return say(error.message);
-  $('add').reset(); say('Dodano nagrodę.'); loadRewards();
-};
 
 window.addEventListener('hashchange', showTab);
 db.auth.onAuthStateChange(() => setTimeout(showTab, 0));

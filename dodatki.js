@@ -8,7 +8,6 @@ window.loadExtra = async tab => {
   }
   if (tab === 'account') {
     $('codeForm').hidden = !user;
-    $('newCode').hidden = !user || !(await db.rpc('is_admin')).data;
     if (!user) return $('hist').replaceChildren(el('li', 'Zaloguj się, żeby zobaczyć historię.'));
     const { data, error } = await db.from('history').select('*').order('id', { ascending: false }).limit(30);
     if (error) return say(error.message);
@@ -22,14 +21,6 @@ $('codeForm').onsubmit = async e => {
   const { error } = await db.rpc('use_code', { p_code: $('code').value });
   if (error) return say(error.message);
   $('codeForm').reset(); say('Kod przyjęty.'); await refresh(); loadExtra('account');
-};
-
-$('newCode').onsubmit = async e => {
-  e.preventDefault();
-  const { error } = await db.from('codes').insert({ code: $('ncode').value.trim().toUpperCase(),
-    points: Number($('npoints').value), max_uses: Number($('nuses').value) });
-  if (error) return say(error.message);
-  $('newCode').reset(); say('Kod utworzony.');
 };
 
 showTab();

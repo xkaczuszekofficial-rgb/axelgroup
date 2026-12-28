@@ -10,7 +10,17 @@
 <section id="dashboard" hidden><h2>Dashboard: nadaj punkty</h2>
 <form id="form"><label>Gracz<select id="user" required></select></label>
 <label>Kwota w $ serwerowych<input id="amount" type="number" step="0.1" required></label>
-<p>1$ = 10 AP. Kwota ujemna cofa punkty.</p><button class="btn">Nadaj punkty</button></form><h2>Promocje</h2><form id="promoForm"><label>Tytuł<input id="ptitle" maxlength="80" required></label>
+<p>1$ = 10 AP. Kwota ujemna cofa punkty.</p><button class="btn">Nadaj punkty</button></form><form id="add"><h3>Dodaj nagrodę</h3>
+<label>Nazwa<input id="rname" required maxlength="80"></label>
+<label>Opis<input id="rinfo" maxlength="200"></label>
+<label>Cena w AP<input id="rcost" type="number" min="1" step="1" required></label>
+<button class="btn">Dodaj</button></form>
+<form id="newCode"><h3>Utwórz kod</h3>
+<label>Kod (min. 6 znaków)<input id="ncode" minlength="6" maxlength="30" required></label>
+<label>Ile AP<input id="npoints" type="number" min="1" step="1" required></label>
+<label>Ile osób może użyć<input id="nuses" type="number" min="1" step="1" required></label>
+<button class="btn">Utwórz</button></form>
+<h2>Promocje</h2><form id="promoForm"><label>Tytuł<input id="ptitle" maxlength="80" required></label>
 <label>Treść<input id="pbody" maxlength="300" required></label><button class="btn">Dodaj promocję</button></form>
 <ul class="shops" id="promos"></ul></section>
 </main>
@@ -18,4 +28,5 @@
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="opinie.js"></script>
+<script src="dashboard.js"></script>
 </body></html>
