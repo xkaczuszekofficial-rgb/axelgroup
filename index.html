@@ -4,7 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Manrope:wght@300;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><style>[hidden]{display:none!important}</style></head><body>
 <header><a class="logo" href="./">AxelGroup</a>
-<a href="#">Start</a><a href="#nagrody">Nagrody</a>
+<a href="#">Start</a><a href="#nagrody">Nagrody</a><a href="#ranking">Ranking</a><a href="#konto">Konto</a>
 <nav><div class="wallet" id="wallet" hidden><i class="coin"></i><b id="points">0</b> AP</div>
 <span id="name"></span><button class="btn" id="auth">Zaloguj przez Discord</button></nav></header>
 <main>
@@ -26,9 +26,19 @@
 <label>Cena w AP<input id="rcost" type="number" min="1" step="1" required></label>
 <button class="btn">Dodaj</button></form>
 <section id="history" hidden><h2>Zamówienia</h2><ul id="orders"></ul></section></div>
+<div id="ranking" hidden><h2>Ranking: top 10</h2><p id="guest">Zaloguj się, żeby zobaczyć ranking.</p><ol id="top"></ol></div>
+<div id="account" hidden><h2>Kod promocyjny</h2>
+<form id="codeForm"><label>Kod<input id="code" required></label><button class="btn">Użyj kodu</button></form>
+<form id="newCode" hidden><h3>Utwórz kod</h3>
+<label>Kod (min. 6 znaków)<input id="ncode" minlength="6" maxlength="30" required></label>
+<label>Ile AP<input id="npoints" type="number" min="1" step="1" required></label>
+<label>Ile osób może użyć<input id="nuses" type="number" min="1" step="1" required></label>
+<button class="btn">Utwórz</button></form>
+<h2>Historia punktów</h2><ul id="hist"></ul></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="nagrody.js"></script>
+<script src="dodatki.js"></script>
 </body></html>

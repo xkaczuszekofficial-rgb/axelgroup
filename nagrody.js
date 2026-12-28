@@ -1,8 +1,8 @@
 function showTab() {
-  const rewards = location.hash === '#nagrody';
-  $('home').hidden = rewards;
-  $('rewards').hidden = !rewards;
-  if (rewards) loadRewards();
+  const current = { '#nagrody': 'rewards', '#ranking': 'ranking', '#konto': 'account' }[location.hash] || 'home';
+  for (const id of ['home', 'rewards', 'ranking', 'account']) $(id).hidden = id !== current;
+  if (current === 'rewards') loadRewards();
+  else window.loadExtra?.(current);
 }
 
 function button(text, action) {
