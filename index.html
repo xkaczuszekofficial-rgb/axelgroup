@@ -4,8 +4,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Manrope:wght@300;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><style>[hidden]{display:none!important}</style></head><body>
 <header><a class="logo" href="./">MinecraftBuildProjects</a>
-<a href="#">Start</a><a href="#projekty">Projekty</a><a href="#nagrody">Nagrody</a><a href="#ranking">Ranking</a><a href="#konto">Konto</a><a href="#opinie">Opinie</a><a href="dashboard.html" id="dashLink" hidden>Dashboard</a>
-<nav><div class="wallet" id="wallet" hidden><i class="coin"></i><b id="points">0</b> AP</div>
+<a href="#">Start</a><a href="#projekty">Projekty</a><a href="#nagrody">Nagrody</a><a href="#ranking">Ranking</a><a href="#konto">Konto</a><a href="#konkursy">Konkursy</a><a href="dashboard.html" id="dashLink" hidden>Dashboard</a>
+<nav><div class="wallet" id="wallet" hidden><i class="coin"></i><b id="points">0</b> BC</div>
 <span id="name"></span><button class="btn" id="auth">Zaloguj przez Discord</button></nav></header>
 <main>
 <p id="msg" role="status"></p>
@@ -14,8 +14,6 @@
 <p>MinecraftBuildProjects to galeria budowli z serwera Creative <strong>axelcraft.pl</strong>. Dodaj swój projekt, zbieraj polubienia i odkrywaj prace innych.</p>
 <a class="btn" href="#projekty">Zobacz projekty</a></div>
 <div class="head" aria-hidden="true"></div></section>
-<h2>Promocje</h2><ul class="shops" id="promos"></ul>
-<h2>Sklep</h2><ul class="shops" id="shops"></ul>
 </div>
 <div id="rewards" hidden><h2>Nagrody</h2><ul class="shops" id="prizes"></ul>
 <section id="history" hidden><h2>Zamówienia</h2><ul id="orders"></ul></section></div>
@@ -23,11 +21,7 @@
 <div id="account" hidden><h2>Kod promocyjny</h2>
 <form id="codeForm"><label>Kod<input id="code" required></label><button class="btn">Użyj kodu</button></form>
 <h2>Historia punktów</h2><ul id="hist"></ul></div>
-<div id="reviews" hidden><h2>Opinie o sklepach</h2>
-<form id="review" hidden><label>Sklep<select id="rshop"></select></label>
-<label>Ocena<select id="stars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
-<label>Opinia<input id="rbody" maxlength="500" required></label><button class="btn">Zapisz opinię</button></form>
-<ul class="shops" id="reviewList"></ul></div>
+<div id="contests" hidden><h2>Konkursy</h2><ul class="shops" id="contestList"></ul></div>
 <div id="projects" hidden><h2>Projekty</h2>
 <form id="project" hidden><h3>Dodaj projekt</h3>
 <label>Nazwa budowli<input id="jtitle" maxlength="80" required></label>
@@ -42,6 +36,6 @@
 <script src="app.js"></script>
 <script src="nagrody.js"></script>
 <script src="dodatki.js"></script>
-<script src="opinie.js"></script>
 <script src="projekty.js"></script>
+<script src="konkursy.js"></script>
 </body></html>

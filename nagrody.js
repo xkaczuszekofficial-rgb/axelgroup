@@ -1,6 +1,6 @@
 function showTab() {
-  const current = { '#nagrody': 'rewards', '#ranking': 'ranking', '#konto': 'account', '#opinie': 'reviews', '#projekty': 'projects' }[location.hash] || 'home';
-  for (const id of ['home', 'rewards', 'ranking', 'account', 'reviews', 'projects']) $(id).hidden = id !== current;
+  const current = { '#nagrody': 'rewards', '#ranking': 'ranking', '#konto': 'account', '#konkursy': 'contests', '#projekty': 'projects' }[location.hash] || 'home';
+  for (const id of ['home', 'rewards', 'ranking', 'account', 'contests', 'projects']) $(id).hidden = id !== current;
   if (current === 'rewards') loadRewards();
   else window.loadExtra?.(current);
 }
@@ -25,9 +25,9 @@ async function loadRewards() {
   if (list.error) return say(list.error.message);
   $('prizes').replaceChildren(...list.data.map(r => {
     const li = el('li', '');
-    li.append(el('h3', r.name), el('span', r.info), el('code', r.cost + ' AP'));
+    li.append(el('h3', r.name), el('span', r.info), el('code', r.cost + ' BC'));
     if (user) li.append(button('Odbierz', async () =>
-      confirm(`Wydać ${r.cost} AP na: ${r.name}?`) ? db.rpc('redeem', { reward: r.id }) : {}));
+      confirm(`Wydać ${r.cost} BC na: ${r.name}?`) ? db.rpc('redeem', { reward: r.id }) : {}));
     if (admin) li.append(button('Usuń', () => db.from('rewards').update({ active: false }).eq('id', r.id)));
     return li;
   }));
@@ -40,7 +40,7 @@ async function loadRewards() {
   const orders = await query;
   if (orders.error) return say(orders.error.message);
   $('orders').replaceChildren(...orders.data.map(o => {
-    const li = el('li', `${o.profiles?.name ?? ''}: ${o.name} (${o.cost} AP), ${o.status} `);
+    const li = el('li', `${o.profiles?.name ?? ''}: ${o.name} (${o.cost} BC), ${o.status} `);
     if (admin && o.status === 'czeka') li.append(
       button('Wydane', () => db.rpc('close_order', { order_id: o.id, refund: false })),
       button('Anuluj i zwróć', () => db.rpc('close_order', { order_id: o.id, refund: true })));

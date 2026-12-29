@@ -3,7 +3,7 @@ window.loadExtra = async tab => {
   if (tab === 'ranking') {
     const { data, error } = user ? await db.rpc('ranking') : { data: [] };
     if (error) return say(error.message);
-    $('top').replaceChildren(...data.map(p => el('li', `${p.name}: ${p.points} AP`)));
+    $('top').replaceChildren(...data.map(p => el('li', `${p.name}: ${p.points} BC`)));
     $('guest').hidden = !!user;
   }
   if (tab === 'account') {
@@ -12,7 +12,7 @@ window.loadExtra = async tab => {
     const { data, error } = await db.from('history').select('*').order('id', { ascending: false }).limit(30);
     if (error) return say(error.message);
     $('hist').replaceChildren(...data.map(h =>
-      el('li', `${new Date(h.created).toLocaleString('pl-PL')}: ${h.delta > 0 ? '+' : ''}${h.delta} AP`)));
+      el('li', `${new Date(h.created).toLocaleString('pl-PL')}: ${h.delta > 0 ? '+' : ''}${h.delta} BC`)));
   }
 };
 

@@ -2,13 +2,6 @@ const $ = id => document.getElementById(id);
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 const say = t => $('msg').textContent = t;
 
-for (const s of $('shops') ? SKLEPY : []) {
-  const li = el('li', '');
-  li.append(el('h3', s.name), el('span', 'Właściciel: ' + s.owner), el('code', s.warp));
-  if (s.url) li.append(Object.assign(el('a', 'Odwiedź sklep'), { className: 'btn', href: s.url }));
-  $('shops').append(li);
-}
-
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let session = null;
 
@@ -32,7 +25,7 @@ async function refresh() {
   if (!admin.data || !$('dashboard')) return;
   const list = await db.from('profiles').select('id, name, points').order('name');
   if (list.error) return say(list.error.message);
-  $('user').replaceChildren(...list.data.map(u => new Option(`${u.name}, ${u.points} AP`, u.id)));
+  $('user').replaceChildren(...list.data.map(u => new Option(`${u.name}, ${u.points} BC`, u.id)));
   $('dashboard').hidden = false;
 }
 
@@ -45,7 +38,7 @@ $('auth').onclick = async () => {
 if ($('form')) $('form').onsubmit = async e => {
   e.preventDefault();
   const button = e.submitter; button.disabled = true;
-  const { error } = await db.rpc('add_points', { target: $('user').value, amount: Number($('amount').value) });
+  const { error } = await db.rpc('give_coins', { target: $('user').value, coins: Number($('amount').value) });
   button.disabled = false;
   if (error) return say('Nie nadano punktów: ' + error.message);
   $('form').reset(); say('Nadano punkty.'); refresh();

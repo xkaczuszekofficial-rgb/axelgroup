@@ -15,7 +15,12 @@ async function loadProjects() {
     const li = el('li', '');
     li.append(Object.assign(el('img', ''), { src: p.image, alt: p.title, loading: 'lazy' }),
       el('h3', p.title), el('span', 'Autor: ' + p.name), el('span', p.body), el('code', p.warp));
-    if (queue) li.append(act('Akceptuj', () => db.from('projects').update({ approved: true }).eq('id', p.id)));
+    if (queue) {
+      const coins = Object.assign(el('input', ''), { type: 'number', min: 0, step: 1, placeholder: 'Ile Building Coins' });
+      li.append(coins, act('Akceptuj', async () => coins.value === ''
+        ? { error: { message: 'Wpisz liczbę coins (może być 0).' } }
+        : db.rpc('approve_project', { pid: p.id, coins: Number(coins.value) })));
+    }
     else if (user) li.append(act(`${p.liked ? '♥' : '♡'} ${p.likes}`, () => p.liked
       ? db.from('likes').delete().eq('project_id', p.id).eq('user_id', user.id)
       : db.from('likes').insert({ project_id: p.id })));
