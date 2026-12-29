@@ -1,17 +1,18 @@
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>AxelGroup | związek sklepów z główkami</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>MinecraftBuildProjects</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Manrope:wght@300;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><style>[hidden]{display:none!important}</style></head><body>
-<header><a class="logo" href="./">AxelGroup</a>
-<a href="#">Start</a><a href="#nagrody">Nagrody</a><a href="#ranking">Ranking</a><a href="#konto">Konto</a><a href="#opinie">Opinie</a><a href="dashboard.html" id="dashLink" hidden>Dashboard</a>
+<header><a class="logo" href="./">MinecraftBuildProjects</a>
+<a href="#">Start</a><a href="#projekty">Projekty</a><a href="#nagrody">Nagrody</a><a href="#ranking">Ranking</a><a href="#konto">Konto</a><a href="#opinie">Opinie</a><a href="dashboard.html" id="dashLink" hidden>Dashboard</a>
 <nav><div class="wallet" id="wallet" hidden><i class="coin"></i><b id="points">0</b> AP</div>
 <span id="name"></span><button class="btn" id="auth">Zaloguj przez Discord</button></nav></header>
 <main>
 <p id="msg" role="status"></p>
 <div id="home">
-<section class="hero"><div><h1>Związek sklepów z główkami</h1>
-<p>AxelGroup łączy sklepy z główkami na serwerze Creative <strong>axelcraft.pl</strong>. Zbieraj AxelPointy: każdy 1$ serwerowy to 10 punktów.</p></div>
+<section class="hero"><div><h1>Pokaż, co budujesz</h1>
+<p>MinecraftBuildProjects to galeria budowli z serwera Creative <strong>axelcraft.pl</strong>. Dodaj swój projekt, zbieraj polubienia i odkrywaj prace innych.</p>
+<a class="btn" href="#projekty">Zobacz projekty</a></div>
 <div class="head" aria-hidden="true"></div></section>
 <h2>Promocje</h2><ul class="shops" id="promos"></ul>
 <h2>Sklep</h2><ul class="shops" id="shops"></ul>
@@ -27,6 +28,14 @@
 <label>Ocena<select id="stars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
 <label>Opinia<input id="rbody" maxlength="500" required></label><button class="btn">Zapisz opinię</button></form>
 <ul class="shops" id="reviewList"></ul></div>
+<div id="projects" hidden><h2>Projekty</h2>
+<form id="project" hidden><h3>Dodaj projekt</h3>
+<label>Nazwa budowli<input id="jtitle" maxlength="80" required></label>
+<label>Opis<input id="jbody" maxlength="300" required></label>
+<label>Link do zdjęcia (https://)<input id="jimage" type="url" pattern="https://.*" required></label>
+<label>Warp lub koordynaty<input id="jwarp" maxlength="60"></label>
+<button class="btn">Wyślij do akceptacji</button></form>
+<ul class="shops" id="gallery"></ul></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -34,4 +43,5 @@
 <script src="nagrody.js"></script>
 <script src="dodatki.js"></script>
 <script src="opinie.js"></script>
+<script src="projekty.js"></script>
 </body></html>

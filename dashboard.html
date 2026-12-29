@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard | AxelGroup</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard | MinecraftBuildProjects</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Manrope:wght@300;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><style>[hidden]{display:none!important}</style></head><body>
-<header><a class="logo" href="./">AxelGroup</a>
+<header><a class="logo" href="./">MinecraftBuildProjects</a>
 <nav><div class="wallet" id="wallet" hidden><i class="coin"></i><b id="points">0</b> AP</div>
 <span id="name"></span><button class="btn" id="auth">Zaloguj przez Discord</button></nav></header>
 <main><p id="msg" role="status"></p><p>Dashboard jest dostępny tylko dla adminów.</p>
@@ -20,6 +20,7 @@
 <label>Ile AP<input id="npoints" type="number" min="1" step="1" required></label>
 <label>Ile osób może użyć<input id="nuses" type="number" min="1" step="1" required></label>
 <button class="btn">Utwórz</button></form>
+<h2>Projekty do akceptacji</h2><ul class="shops" id="queue"></ul>
 <h2>Promocje</h2><form id="promoForm"><label>Tytuł<input id="ptitle" maxlength="80" required></label>
 <label>Treść<input id="pbody" maxlength="300" required></label><button class="btn">Dodaj promocję</button></form>
 <ul class="shops" id="promos"></ul></section>
@@ -29,4 +30,5 @@
 <script src="app.js"></script>
 <script src="opinie.js"></script>
 <script src="dashboard.js"></script>
+<script src="projekty.js"></script>
 </body></html>

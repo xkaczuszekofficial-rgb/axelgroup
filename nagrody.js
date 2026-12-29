@@ -1,6 +1,6 @@
 function showTab() {
-  const current = { '#nagrody': 'rewards', '#ranking': 'ranking', '#konto': 'account', '#opinie': 'reviews' }[location.hash] || 'home';
-  for (const id of ['home', 'rewards', 'ranking', 'account', 'reviews']) $(id).hidden = id !== current;
+  const current = { '#nagrody': 'rewards', '#ranking': 'ranking', '#konto': 'account', '#opinie': 'reviews', '#projekty': 'projects' }[location.hash] || 'home';
+  for (const id of ['home', 'rewards', 'ranking', 'account', 'reviews', 'projects']) $(id).hidden = id !== current;
   if (current === 'rewards') loadRewards();
   else window.loadExtra?.(current);
 }
